@@ -1,0 +1,368 @@
+:root {
+  --cream: #faf8f4;
+  --beige: #f5f0eb;
+  --sand: #e8ddd4;
+  --taupe: #a39c94;
+  --dark: #3a3530;
+  --accent: #c9b8aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--beige) 100%);
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: var(--taupe);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+}
+
+.wallet-badge {
+  margin-top: 12px;
+  display: inline-block;
+  padding: 8px 14px;
+  background: var(--sand);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.panel {
+  background: var(--cream);
+  border: 1px solid var(--sand);
+  border-radius: 24px;
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.role-select {
+  max-width: 500px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 16px 24px;
+  margin-bottom: 20px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: white;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+button {
+  cursor: pointer;
+  border: 2px solid var(--taupe);
+  background: transparent;
+  color: var(--dark);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 140ms ease;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--sand);
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(201, 184, 170, 0.35);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.field-row label {
+  min-width: 140px;
+  font-weight: 600;
+  color: var(--taupe);
+}
+
+input {
+  flex: 1;
+  min-width: 150px;
+  padding: 10px 14px;
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+  background: var(--beige);
+  color: var(--dark);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: white;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.status-card {
+  background: var(--sand);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 20px;
+}
+
+.status-card p {
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+.spinner-panel {
+  text-align: center;
+}
+
+.spinner-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 0;
+}
+
+.wheel-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+}
+
+.wheel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 12px solid var(--dark);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), inset 0 0 40px rgba(0, 0, 0, 0.08);
+  transition: transform 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.segment {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  border-right: 2px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.segment-label {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 1.04rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.segment.active {
+  box-shadow: inset 0 0 0 5px rgba(201, 184, 170, 0.3);
+}
+
+.segment.removed {
+  opacity: 0.35;
+  filter: grayscale(60%);
+}
+
+.segment-label.active-label {
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+  font-weight: 800;
+}
+
+.segment-label.removed-label {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.student-row.removed {
+  opacity: 0.45;
+  filter: grayscale(80%);
+}
+
+.student-row .student-name {
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.student-row.removed .student-name {
+  text-decoration: line-through;
+}
+
+.wheel-empty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--taupe);
+  font-size: 1.1rem;
+}
+
+.hole {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40%;
+  height: 40%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 3px solid var(--dark);
+}
+
+.pointer {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.2rem;
+  color: var(--dark);
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.student-panel {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.student-list {
+  display: grid;
+  gap: 12px;
+}
+
+.student-row {
+  display: grid;
+  grid-template-columns: 1.2fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--beige);
+  border-radius: 12px;
+  border: 1px solid var(--sand);
+}
+
+.student-name {
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--dark);
+}
+
+.status-badge.raised {
+  background: var(--accent);
+  color: white;
+}
+
+.status-badge.removed {
+  background: var(--taupe);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .wheel-container {
+    width: 280px;
+    height: 280px;
+  }
+  
+  .student-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .status-badge {
+    display: none;
+  }
+}
